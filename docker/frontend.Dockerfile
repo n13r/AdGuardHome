@@ -86,6 +86,8 @@ EOF
 # The e2e test stage.
 FROM dependencies AS e2etester
 ARG CACHE_BUSTER=0
+ADD . /app
+WORKDIR /app
 RUN \
 	--mount=type=cache,id=yarn-root-cache,target=/root/.cache/yarn \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
