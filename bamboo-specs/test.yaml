@@ -10,7 +10,7 @@
     'cacheBuster': '0'
     'channel': 'development'
     'dockerFrontend': 'adguard/home-js-builder:4.0'
-    'dockerGo': 'adguard/go-builder:1.25.5--1'
+    'dockerGo': 'adguard/go-builder:1.25.7--1'
 
 'stages':
   - 'Tests':
@@ -61,7 +61,7 @@
     'final-tasks':
       - 'clean'
     'requirements':
-      - 'adg-docker': 'true'
+      - 'golang': true
 
 'Test backend':
     'final-tasks':
@@ -129,7 +129,7 @@
                         VERBOSE=1\
                         js-deps js-build
     'requirements':
-      - 'adg-docker': 'true'
+      - 'golang': true
 
 'Artifact':
     'artifact-subscriptions':
@@ -176,7 +176,7 @@
                         VERBOSE=2\
                         build-release
     'requirements':
-      - 'adg-docker': 'true'
+      - 'golang': true
 
 'Test e2e':
     'artifact-subscriptions':
@@ -208,7 +208,7 @@
 
                 make VERBOSE=1 js-deps js-test-e2e
     'requirements':
-      - 'adg-docker': 'true'
+      - 'golang': true
 
 'branches':
     'create': 'for-pull-request'
@@ -241,5 +241,5 @@
         # may need to build a few of these.
         'variables':
             'dockerFrontend': 'adguard/home-js-builder:4.0'
-            'dockerGo': 'adguard/go-builder:1.25.5--1'
+            'dockerGo': 'adguard/go-builder:1.25.7--1'
             'channel': 'candidate'
