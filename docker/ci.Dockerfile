@@ -53,7 +53,6 @@ make \
 	VERBOSE=1 \
 	go-env \
 	go-deps \
-	go-tools \
 	;
 EOF
 
