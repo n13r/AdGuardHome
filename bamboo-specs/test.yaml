@@ -110,10 +110,6 @@
         'pattern': 'build/**'
         'shared': true
         'required': true
-    'docker':
-        'image': '${bamboo.dockerFrontend}'
-        'volumes':
-            '${system.NPM_DIR}': '${bamboo.cacheNpm}'
     'key': 'BF'
     'other':
          'clean-working-dir': true
