@@ -44,9 +44,12 @@ export default defineConfig({
         ? {
               stdout: 'pipe',
               command: `./AdGuardHome --local-frontend -v -c ${CONFIG_FILE_PATH}`,
-              url: 'http://127.0.0.1:3000',
+              port: 3000,
               cwd: '..',
-              timeout: 10000,
+              env: {
+                  'DEBUG': 'pw:webserver',
+              },
+              timeout: 60000,
           }
         : undefined,
 });
