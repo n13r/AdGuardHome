@@ -144,3 +144,48 @@ FROM scratch AS tester-exporter
 ARG CACHE_BUSTER=0
 ARG TEST_REPORTS_DIR=/test-reports
 COPY --from=tester "$TEST_REPORTS_DIR" "$TEST_REPORTS_DIR"
+
+# The builder stage is used to build release artifacts.  Real BRANCH and
+# REVISION must be used here.
+FROM dependencies AS builder
+ARG ARCH=""
+ARG BRANCH=master
+ARG CACHE_BUSTER=0
+ARG CHANNEL=development
+ARG DEPLOY_SCRIPT_PATH=not/a/real/path
+ARG GPG_KEY_PASSPHRASE
+ARG GPG_SECRET_KEY
+ARG OS=""
+ARG REVISION=0000000000000000000000000000000000000000
+ARG SIGNER_API_KEY
+ARG SOURCE_DATE_EPOCH=0
+ARG VERSION=""
+ADD . /app
+WORKDIR /app
+RUN \
+	--mount=type=cache,id=gocache,target=/root/.cache/go-build \
+	--mount=type=cache,id=gopath,target=/go \
+<<-'EOF'
+set -e -f -u -x
+
+make \
+	ARCH="${ARCH}" \
+	BRANCH="${BRANCH}" \
+	CHANNEL="${CHANNEL}" \
+	FRONTEND_PREBUILT=1 \
+	OS="${OS}" \
+	PARALLELISM=1 \
+	REVISION="${REVISION}" \
+	SOURCE_DATE_EPOCH="$SOURCE_DATE_EPOCH" \
+	SIGN=0 \
+	VERBOSE=2 \
+	VERSION="${VERSION}" \
+	build-release \
+	;
+EOF
+
+# builder-exporter exports the build artifacts to the host machine so that they
+# could be published.  This stage should only be used in a CI.
+FROM scratch AS builder-exporter
+ARG CACHE_BUSTER=0
+COPY --from=builder /app/dist /dist
