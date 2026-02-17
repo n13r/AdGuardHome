@@ -41,7 +41,6 @@ ADD scripts /app/scripts
 ADD client /app/client
 WORKDIR /app
 RUN \
-	--mount=type=cache,id=yarn-root-cache,target=/root/.cache/yarn \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
 <<-'EOF'
 set -e -f -u -x
@@ -58,7 +57,6 @@ ARG CACHE_BUSTER=0
 ADD . /app
 WORKDIR /app
 RUN \
-	--mount=type=cache,id=yarn-root-cache,target=/root/.cache/yarn \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
 <<-'EOF'
 set -e -f -u -x
@@ -73,7 +71,6 @@ EOF
 FROM linter AS tester
 ARG CACHE_BUSTER=0
 RUN \
-	--mount=type=cache,id=yarn-root-cache,target=/root/.cache/yarn \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
 <<-'EOF'
 set -e -f -u -x
@@ -89,11 +86,11 @@ ARG CACHE_BUSTER=0
 ADD . /app
 WORKDIR /app
 RUN \
-	--mount=type=cache,id=yarn-root-cache,target=/root/.cache/yarn \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
 <<-'EOF'
 set -e -f -u -x
 make \
+	CI='true' \
 	VERBOSE=1 \
 	js-test-e2e \
 	;
@@ -105,7 +102,6 @@ ARG CACHE_BUSTER=0
 ADD . /app
 WORKDIR /app
 RUN \
-	--mount=type=cache,id=yarn-root-cache,target=/root/.cache/yarn \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
 <<-'EOF'
 set -e -f -u -x
