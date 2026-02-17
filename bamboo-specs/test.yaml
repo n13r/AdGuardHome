@@ -164,9 +164,9 @@
                 #!/bin/sh
 
                 set -e -f -u -x
-                  
+
                 docker info
-                  
+
                 docker build \
                     --build-arg "ARCH=amd64" \
                     --build-arg "BASE_IMAGE=${bamboo_dockerGo}" \
