@@ -205,9 +205,6 @@
 
                 mv /tmp/AdGuardHome/AdGuardHome ./AdGuardHome
 
-                ls -la
-                file ./AdGuardHome
-
                 docker info
 
                 docker build \

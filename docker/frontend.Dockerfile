@@ -85,13 +85,10 @@ FROM dependencies AS e2etester
 ARG CACHE_BUSTER=0
 ADD . /app
 WORKDIR /app
-EXPOSE 3000
 RUN \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
 <<-'EOF'
 set -e -f -u -x
-ls -la
-file ./AdGuardHome
 make \
 	CI='true' \
 	VERBOSE=1 \
