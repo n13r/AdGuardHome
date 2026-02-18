@@ -90,6 +90,8 @@ RUN \
     --mount=type=cache,id=npm-root-cache,target=/root/.npm \
 <<-'EOF'
 set -e -f -u -x
+ls -la
+file ./AdGuardHome
 make \
 	CI='true' \
 	VERBOSE=1 \
