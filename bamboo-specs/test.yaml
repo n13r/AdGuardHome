@@ -131,7 +131,7 @@
                     --build-arg "CACHE_BUSTER=${bamboo_cacheBuster}" \
                     --output '.' \
                     --progress 'plain' \
-                    --target 'builder' \
+                    --target 'builder-exporter' \
                     -f ./docker/frontend.Dockerfile \
                     .
 

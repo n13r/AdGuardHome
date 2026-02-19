@@ -110,3 +110,9 @@ make \
 	js-build \
 	;
 EOF
+
+# builder-exporter exports the build artifacts to the host machine so that they
+# could be published.  This stage should only be used in a CI.
+FROM scratch AS builder-exporter
+ARG CACHE_BUSTER=0
+COPY --from=builder /app/build /build
